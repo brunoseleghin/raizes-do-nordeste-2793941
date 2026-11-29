@@ -69,3 +69,22 @@ export function recordPayment(orderId: string, response: PaymentResponse): Order
   )
   return updated
 }
+
+// Avisa quando os pedidos mudam em OUTRA aba (ex.: a cozinha avançou o status).
+// O evento "storage" do navegador só dispara nas outras abas, não na que salvou.
+export function subscribeOrders(onChange: () => void) {
+  const handler = (e: StorageEvent) => {
+    if (e.key === STORAGE_KEY) onChange()
+  }
+  window.addEventListener("storage", handler)
+  return () => window.removeEventListener("storage", handler)
+}
+
+export const orderStatusLabels: Record<Order["status"], string> = {
+  awaiting_payment: "Aguardando pagamento",
+  paid: "Pedido recebido",
+  preparing: "Em preparo",
+  ready: "Pronto para retirada",
+  completed: "Retirado",
+  cancelled: "Cancelado",
+}
