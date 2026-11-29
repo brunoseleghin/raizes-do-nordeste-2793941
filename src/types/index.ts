@@ -48,3 +48,29 @@ export type CartItem = {
   quantity: number
   notes?: string
 }
+
+export type OrderStatus =
+  | "awaiting_payment" // aguardando pagamento
+  | "paid"             // pago, na fila da cozinha
+  | "preparing"        // em preparo
+  | "ready"            // pronto para retirada
+  | "completed"        // entregue ao cliente
+  | "cancelled"        // cancelado (ex.: pagamento recusado e desistência)
+
+export type PaymentMethod = "pix" | "credit" | "debit"
+export type ServiceMode = "takeaway" | "dine_in" // para viagem ou comer no local
+export type OrderChannel = "app" | "kiosk"       // canal de origem (app ou totem)
+
+export interface Order {
+  id: string
+  code: string          // número curto para chamar no balcão, ex.: "4821"
+  storeId: string
+  channel: OrderChannel
+  customerName: string  // só o primeiro nome, para a chamada (minimização de dados — LGPD)
+  serviceMode: ServiceMode
+  paymentMethod: PaymentMethod
+  items: CartItem[]
+  total: number         // centavos
+  status: OrderStatus
+  createdAt: string     // ISO
+}

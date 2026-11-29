@@ -1,0 +1,54 @@
+import type { Order, OrderStatus } from "@/types"
+
+// Pedidos ficam no localStorage para simular o back-end;
+// assim a tela da cozinha (outra aba) também enxerga os pedidos.
+const STORAGE_KEY = "raizes:orders"
+
+export function loadOrders(): Order[] {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "[]") as Order[]
+  } catch {
+    return []
+  }
+}
+
+function saveOrders(orders: Order[]) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(orders))
+  } catch {
+    // sem localStorage: o pedido só existe nesta sessão
+  }
+}
+
+export function getOrder(id: string) {
+  return loadOrders().find((o) => o.id === id)
+}
+
+export type NewOrder = Omit<Order, "id" | "code" | "status" | "createdAt">
+
+export function createOrder(data: NewOrder): Order {
+  const order: Order = {
+    ...data,
+    id: crypto.randomUUID(),
+    code: String(Math.floor(1000 + Math.random() * 9000)),
+    status: "awaiting_payment",
+    createdAt: new Date().toISOString(),
+  }
+  saveOrders([order, ...loadOrders()])
+  return order
+}
+
+export function updateOrderStatus(id: string, status: OrderStatus) {
+  saveOrders(loadOrders().map((o) => (o.id === id ? { ...o, status } : o)))
+}
+
+export const paymentMethodLabels: Record<Order["paymentMethod"], string> = {
+  pix: "Pix",
+  credit: "Cartão de crédito",
+  debit: "Cartão de débito",
+}
+
+export const serviceModeLabels: Record<Order["serviceMode"], string> = {
+  takeaway: "Para viagem",
+  dine_in: "Comer no local",
+}
