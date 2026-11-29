@@ -10,8 +10,8 @@ export const stores: Store[] = [
     city: "Recife",
     address: "Av. Conselheiro Aguiar, 1000",
     format: "full",
-    opensAt: "06:00",
-    closesAt: "22:00",
+    opensAt: "00:00",
+    closesAt: "24:00", // 24 horas: garante que sempre há uma unidade aberta para testar
     distanceKm: 1.2,
     unavailableToday: ["8ad9d00c-b6c1-4837-8800-95053eaed54e"], // bolo de macaxeira
   },
