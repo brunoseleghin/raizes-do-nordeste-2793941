@@ -4,6 +4,7 @@ import { Heart, Receipt, ShoppingBag, User, UtensilsCrossed } from "lucide-react
 import Logo from "@/components/brand/Logo"
 import CordelStripe from "@/components/brand/CordelStripe"
 import { buttonVariants } from "@/components/ui/button"
+import CookieBanner from "@/components/privacy/CookieBanner"
 import { Badge } from "@/components/ui/badge"
 import { cn } from "@/lib/utils"
 import PageLoading from "./PageLoading"
@@ -91,6 +92,7 @@ export default function AppLayout() {
           ))}
         </ul>
       </nav>
+      <CookieBanner />
     </div>
   )
 }
