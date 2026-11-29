@@ -1,6 +1,11 @@
 import { Suspense } from "react"
-import { Link, NavLink, Outlet } from "react-router-dom"
-import { Heart, Receipt, User, UtensilsCrossed } from "lucide-react"
+import { Link, NavLink, Outlet, useLocation } from "react-router-dom"
+import { Heart, Receipt, ShoppingBag, User, UtensilsCrossed } from "lucide-react"
+import Logo from "@/components/brand/Logo"
+import CordelStripe from "@/components/brand/CordelStripe"
+import { buttonVariants } from "@/components/ui/button"
+import { Badge } from "@/components/ui/badge"
+import { cn } from "@/lib/utils"
 import PageLoading from "./PageLoading"
 
 // Navegação principal: barra inferior no celular, links no topo a partir do tablet
@@ -12,31 +17,55 @@ const navItems = [
 ]
 
 export default function AppLayout() {
+  const { pathname } = useLocation()
+  // A tela inicial tem uma faixa de destaque que ocupa a largura toda,
+  // então ela controla o próprio container; as demais telas usam o padrão.
+  const isHome = pathname === "/"
+
+  // Provisório: o contador real vem do contexto da sacola (commit da sacola)
+  const cartCount = 0
+
   return (
     <div className="flex min-h-svh flex-col">
-      <header className="sticky top-0 z-10 border-b bg-background">
-        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4">
-          <Link to="/" className="font-semibold">
-            Raízes do Nordeste
+      <header className="sticky top-0 z-10 bg-background">
+        <CordelStripe />
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 md:h-20">
+          <Link to="/" className="flex items-center gap-3" aria-label="Raízes do Nordeste, página inicial">
+            <Logo className="size-11 md:size-14" />
+            <span className="hidden leading-none sm:block">
+              <span className="block font-display text-2xl text-primary">Raízes</span>
+              <span className="mt-1 block text-[11px] font-semibold tracking-[0.3em]">DO NORDESTE</span>
+            </span>
           </Link>
-          <nav aria-label="Principal" className="hidden gap-6 md:flex">
-            {navItems.map(({ to, label }) => (
-              <NavLink
-                key={to}
-                to={to}
-                className={({ isActive }) =>
-                  isActive ? "font-semibold" : "text-muted-foreground hover:text-foreground"
-                }
-              >
-                {label}
-              </NavLink>
-            ))}
-          </nav>
+
+          <div className="flex items-center gap-6">
+            <nav aria-label="Principal" className="hidden items-center gap-6 md:flex">
+              {navItems.map(({ to, label }) => (
+                <NavLink
+                  key={to}
+                  to={to}
+                  className={({ isActive }) =>
+                    isActive ? "font-semibold text-foreground" : "text-muted-foreground hover:text-foreground"
+                  }
+                >
+                  {label}
+                </NavLink>
+              ))}
+            </nav>
+
+            <Link to="/carrinho" className={cn(buttonVariants(), "gap-2 rounded-full px-4")}>
+              <ShoppingBag className="size-4" aria-hidden="true" />
+              Sacola
+              {cartCount > 0 && (
+                <Badge className="bg-primary-foreground text-primary">{cartCount}</Badge>
+              )}
+            </Link>
+          </div>
         </div>
       </header>
 
       {/* pb-24 no celular para o conteúdo não ficar atrás da barra inferior */}
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-4 pb-24 md:pb-8">
+      <main className={cn("w-full flex-1 pb-24 md:pb-8", !isHome && "mx-auto max-w-6xl px-4 py-6")}>
         <Suspense fallback={<PageLoading />}>
           <Outlet />
         </Suspense>
@@ -50,7 +79,7 @@ export default function AppLayout() {
                 to={to}
                 className={({ isActive }) =>
                   `flex h-16 flex-col items-center justify-center gap-1 text-xs ${
-                    isActive ? "font-semibold text-foreground" : "text-muted-foreground"
+                    isActive ? "font-semibold text-primary" : "text-muted-foreground"
                   }`
                 }
               >
