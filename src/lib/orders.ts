@@ -1,4 +1,4 @@
-import type { Order, OrderStatus } from "@/types"
+import type { Order, OrderStatus, PaymentResponse } from "@/types"
 
 // Pedidos ficam no localStorage para simular o back-end;
 // assim a tela da cozinha (outra aba) também enxerga os pedidos.
@@ -51,4 +51,21 @@ export const paymentMethodLabels: Record<Order["paymentMethod"], string> = {
 export const serviceModeLabels: Record<Order["serviceMode"], string> = {
   takeaway: "Para viagem",
   dine_in: "Comer no local",
+}
+
+// Registra o retorno do gateway e atualiza o status do pedido
+export function recordPayment(orderId: string, response: PaymentResponse): Order | undefined {
+  let updated: Order | undefined
+  saveOrders(
+    loadOrders().map((o) => {
+      if (o.id !== orderId) return o
+      updated = {
+        ...o,
+        payments: [...(o.payments ?? []), response],
+        status: response.result === "approved" ? "paid" : o.status,
+      }
+      return updated
+    }),
+  )
+  return updated
 }

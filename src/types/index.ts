@@ -73,4 +73,19 @@ export interface Order {
   total: number         // centavos
   status: OrderStatus
   createdAt: string     // ISO
+  payments?: PaymentResponse[] // histórico de tentativas (auditoria)
+}
+
+// Retorno do gateway de pagamento externo (simulado)
+export type PaymentResult =
+  | "approved" // aprovado
+  | "declined" // recusado (ex.: saldo insuficiente)
+  | "pending"  // aguardando confirmação (ex.: Pix gerado e não pago)
+  | "error"    // falha de comunicação / tempo esgotado
+
+export interface PaymentResponse {
+  transactionId: string
+  result: PaymentResult
+  message: string
+  processedAt: string // ISO
 }
