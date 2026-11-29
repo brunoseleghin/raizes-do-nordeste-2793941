@@ -24,11 +24,12 @@ export default function CheckoutPage() {
   const [serviceMode, setServiceMode] = useState<ServiceMode>("takeaway")
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>("pix")
   const [error, setError] = useState("")
+  const [placed, setPlaced] = useState(false) // pedido já enviado: não redirecionar para a sacola
 
   if (!store) return <Navigate to="/" replace />
-  if (items.length === 0) return <Navigate to="/carrinho" replace />
+  if (items.length === 0 && !placed) return <Navigate to="/carrinho" replace />
 
-  const handleSubmit = (e: FormEvent) => {
+    const handleSubmit = (e: FormEvent) => {
     e.preventDefault()
     const name = customerName.trim()
     if (name.length < 2) {
@@ -44,6 +45,7 @@ export default function CheckoutPage() {
       items,
       total: subtotal,
     })
+    setPlaced(true) // ← linha nova
     navigate(`/pagamento/${order.id}`, { replace: true })
     clear()
   }
