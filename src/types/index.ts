@@ -28,9 +28,23 @@ export interface Product {
   name: string
   description: string
   price: number
+  image: string
+  options?: Option[] // adicionais opcionais (ex.: queijo extra)
   dayPart: DayPart                                         // momento do dia no cardápio
   requiresFullKitchen: boolean                             // não aparece em unidade de cozinha reduzida
   seasonal?: { label: string; start: string; end: string } // período sazonal, datas "MM-DD"
   variants?: { title: string; options: Option[] }          // escolha obrigatória (ex.: tipo de massa)
   addons?: { max: number; options: Option[] }              // adicionais opcionais
+}
+
+// Item na sacola: produto + opções escolhidas + quantidade
+export type CartItem = {
+  id: string
+  productId: string
+  name: string
+  unitPrice: number // em centavos, já somando as opções
+  optionIds: string[]
+  optionNames: string[]
+  quantity: number
+  notes?: string
 }

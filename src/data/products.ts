@@ -1,5 +1,21 @@
 import type { Product } from "@/types"
 
+import tapioca from "@/assets/products/tapioca.webp"
+import cuscuz from "@/assets/products/cuscuz.webp"
+import boloMacaxeira from "@/assets/products/bolo-macaxeira.webp"
+import cafeCoado from "@/assets/products/cafe-coado.webp"
+import baiao from "@/assets/products/baiao.webp"
+import carneSol from "@/assets/products/carne-sol.webp"
+import escondidinho from "@/assets/products/escondidinho.webp"
+import sanduiche from "@/assets/products/sanduiche.webp"
+import boloRolo from "@/assets/products/bolo-rolo.webp"
+import boloRoloCastanha from "@/assets/products/bolo-rolo-castanha.webp"
+import canjica from "@/assets/products/canjica.webp"
+import pamonha from "@/assets/products/pamonha.webp"
+import sucoCaja from "@/assets/products/suco-caja.webp"
+import sucoGraviola from "@/assets/products/suco-graviola.webp"
+import cafeComLeite from "@/assets/products/cafe-com-leite.webp"
+
 // Cardápio único da rede; o que aparece em cada unidade é filtrado depois
 // (cozinha reduzida, falta de estoque e período sazonal).
 // Ids gerados uma vez (simulando o banco); não mudam entre recargas.
@@ -10,6 +26,7 @@ export const products: Product[] = [
     name: "Tapioca de carne de sol",
     description: "Carne de sol desfiada com queijo coalho.",
     price: 1890,
+    image: tapioca,
     dayPart: "breakfast",
     requiresFullKitchen: false,
     variants: {
@@ -32,6 +49,7 @@ export const products: Product[] = [
     name: "Cuscuz recheado",
     description: "Cuscuz de milho com ovo e queijo.",
     price: 1650,
+    image: cuscuz,
     dayPart: "breakfast",
     requiresFullKitchen: false,
     addons: {
@@ -47,6 +65,7 @@ export const products: Product[] = [
     name: "Bolo de macaxeira",
     description: "Fatia do bolo da casa.",
     price: 900,
+    image: boloMacaxeira,
     dayPart: "breakfast",
     requiresFullKitchen: false,
   },
@@ -55,6 +74,7 @@ export const products: Product[] = [
     name: "Café coado",
     description: "Café passado na hora, 200 ml.",
     price: 600,
+    image: cafeCoado,
     dayPart: "breakfast",
     requiresFullKitchen: false,
   },
@@ -65,6 +85,7 @@ export const products: Product[] = [
     name: "Baião de dois",
     description: "Arroz, feijão verde, queijo coalho e nata.",
     price: 3290,
+    image: baiao,
     dayPart: "lunch",
     requiresFullKitchen: true,
   },
@@ -73,6 +94,7 @@ export const products: Product[] = [
     name: "Carne de sol com macaxeira",
     description: "Carne de sol na chapa com macaxeira.",
     price: 3890,
+    image: carneSol,
     dayPart: "lunch",
     requiresFullKitchen: true,
     variants: {
@@ -88,6 +110,7 @@ export const products: Product[] = [
     name: "Escondidinho de charque",
     description: "Purê de macaxeira gratinado com charque.",
     price: 2890,
+    image: escondidinho,
     dayPart: "lunch",
     requiresFullKitchen: false, // vem pronto e só é aquecido
   },
@@ -98,6 +121,7 @@ export const products: Product[] = [
     name: "Sanduíche de queijo coalho",
     description: "Pão francês na chapa com queijo coalho e mel de engenho.",
     price: 1450,
+    image: sanduiche,
     dayPart: "snack",
     requiresFullKitchen: false,
   },
@@ -106,6 +130,7 @@ export const products: Product[] = [
     name: "Bolo de rolo",
     description: "Fatia com recheio de goiabada.",
     price: 1100,
+    image: boloRolo,
     dayPart: "snack",
     requiresFullKitchen: false,
   },
@@ -114,6 +139,7 @@ export const products: Product[] = [
     name: "Canjica",
     description: "Creme de milho com canela.",
     price: 1200,
+    image: canjica,
     dayPart: "snack",
     requiresFullKitchen: false,
     seasonal: { label: "Junino", start: "06-01", end: "07-31" },
@@ -123,6 +149,7 @@ export const products: Product[] = [
     name: "Pamonha",
     description: "Pamonha doce cozida na palha.",
     price: 1000,
+    image: pamonha,
     dayPart: "snack",
     requiresFullKitchen: false,
     seasonal: { label: "Junino", start: "06-01", end: "07-31" },
@@ -132,6 +159,7 @@ export const products: Product[] = [
     name: "Bolo de rolo de castanha",
     description: "Edição de fim de ano, com castanha de caju.",
     price: 1490,
+    image: boloRoloCastanha,
     dayPart: "snack",
     requiresFullKitchen: false,
     seasonal: { label: "Fim de ano", start: "11-01", end: "12-31" },
@@ -143,6 +171,7 @@ export const products: Product[] = [
     name: "Suco de cajá",
     description: "Natural, 400 ml.",
     price: 950,
+    image: sucoCaja,
     dayPart: "drinks",
     requiresFullKitchen: false,
   },
@@ -151,6 +180,7 @@ export const products: Product[] = [
     name: "Suco de graviola",
     description: "Natural, 400 ml.",
     price: 950,
+    image: sucoGraviola,
     dayPart: "drinks",
     requiresFullKitchen: false,
   },
@@ -159,6 +189,7 @@ export const products: Product[] = [
     name: "Café com leite",
     description: "300 ml.",
     price: 750,
+    image: cafeComLeite,
     dayPart: "drinks",
     requiresFullKitchen: false,
   },

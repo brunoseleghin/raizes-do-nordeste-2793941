@@ -7,6 +7,7 @@ import { buttonVariants } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { cn } from "@/lib/utils"
 import PageLoading from "./PageLoading"
+import { useCart } from "@/context/useCart"
 
 // Navegação principal: barra inferior no celular, links no topo a partir do tablet
 const navItems = [
@@ -23,7 +24,7 @@ export default function AppLayout() {
   const isHome = pathname === "/"
 
   // Provisório: o contador real vem do contexto da sacola (commit da sacola)
-  const cartCount = 0
+  const { count: cartCount } = useCart()
 
   return (
     <div className="flex min-h-svh flex-col">
