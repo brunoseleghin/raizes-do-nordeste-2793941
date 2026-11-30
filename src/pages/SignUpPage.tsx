@@ -123,43 +123,45 @@ function SignUpForm() {
           autoComplete="new-password" aria-invalid={!!errors.password} aria-describedby={describedBy("password", true)} />
       </Field>
 
-      {/* Consentimentos separados por finalidade (LGPD, art. 8º) */}
-      <fieldset className="space-y-3 rounded-xl border bg-card p-4">
-        <legend className="px-1 text-sm font-semibold">Seus dados, suas escolhas</legend>
+            {/* Consentimentos separados por finalidade (LGPD, art. 8º) */}
+      <div className="rounded-xl border bg-card p-4">
+        <fieldset className="space-y-3">
+          <legend className="mb-3 text-sm font-semibold">Seus dados, suas escolhas</legend>
 
-        <label className="flex gap-3 text-sm">
-          <input type="checkbox" className="mt-0.5 size-4 shrink-0 accent-[var(--primary)]" checked={terms}
-            onChange={(e) => setTerms(e.target.checked)} aria-invalid={!!errors.terms}
-            aria-describedby={errors.terms ? "terms-error" : undefined} />
-          <span>
-            Li e aceito os termos de uso e a{" "}
-            <Link to="/privacidade" className="text-primary underline underline-offset-4">política de privacidade</Link>.{" "}
-            <span className="text-muted-foreground">(obrigatório)</span>
-          </span>
-        </label>
-        {errors.terms && <p id="terms-error" role="alert" className="text-sm text-destructive">{errors.terms}</p>}
+          <label className="flex gap-3 text-sm">
+            <input type="checkbox" className="mt-0.5 size-4 shrink-0 accent-[var(--primary)]" checked={terms}
+              onChange={(e) => setTerms(e.target.checked)} aria-invalid={!!errors.terms}
+              aria-describedby={errors.terms ? "terms-error" : undefined} />
+            <span>
+              Li e aceito os termos de uso e a{" "}
+              <Link to="/privacidade" className="text-primary underline underline-offset-4">política de privacidade</Link>.{" "}
+              <span className="text-muted-foreground">(obrigatório)</span>
+            </span>
+          </label>
+          {errors.terms && <p id="terms-error" role="alert" className="text-sm text-destructive">{errors.terms}</p>}
 
-        <label className="flex gap-3 text-sm">
-          <input type="checkbox" className="mt-0.5 size-4 shrink-0 accent-[var(--primary)]" checked={loyalty}
-            onChange={(e) => setLoyalty(e.target.checked)} />
-          <span>
-            Quero participar do <strong>Xodó</strong>: guardar meu histórico de pedidos para somar pontos e trocar por
-            recompensas. <span className="text-muted-foreground">(opcional)</span>
-          </span>
-        </label>
+          <label className="flex gap-3 text-sm">
+            <input type="checkbox" className="mt-0.5 size-4 shrink-0 accent-[var(--primary)]" checked={loyalty}
+              onChange={(e) => setLoyalty(e.target.checked)} />
+            <span>
+              Quero participar do <strong>Xodó</strong>: guardar meu histórico de pedidos para somar pontos e trocar por
+              recompensas. <span className="text-muted-foreground">(opcional)</span>
+            </span>
+          </label>
 
-        <label className="flex gap-3 text-sm">
-          <input type="checkbox" className="mt-0.5 size-4 shrink-0 accent-[var(--primary)]" checked={marketing}
-            onChange={(e) => setMarketing(e.target.checked)} />
-          <span>
-            Quero receber ofertas e novidades por e-mail. <span className="text-muted-foreground">(opcional)</span>
-          </span>
-        </label>
+          <label className="flex gap-3 text-sm">
+            <input type="checkbox" className="mt-0.5 size-4 shrink-0 accent-[var(--primary)]" checked={marketing}
+              onChange={(e) => setMarketing(e.target.checked)} />
+            <span>
+              Quero receber ofertas e novidades por e-mail. <span className="text-muted-foreground">(opcional)</span>
+            </span>
+          </label>
 
-        <p className="text-xs text-muted-foreground">
-          Você pode mudar essas escolhas ou apagar sua conta a qualquer momento na Central de Privacidade.
-        </p>
-      </fieldset>
+          <p className="text-xs text-muted-foreground">
+            Você pode mudar essas escolhas ou apagar sua conta a qualquer momento na Central de Privacidade.
+          </p>
+        </fieldset>
+      </div>
 
       <Button type="submit" size="lg" className="w-full rounded-full" disabled={sending}>
         {sending ? "Criando conta…" : "Criar conta"}
