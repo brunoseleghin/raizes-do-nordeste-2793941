@@ -15,7 +15,7 @@ const navItems = [
   { to: "/cardapio", label: "Cardápio", icon: UtensilsCrossed },
   { to: "/pedidos", label: "Pedidos", icon: Receipt },
   { to: "/fidelidade", label: "Xodó", icon: Heart },
-  { to: "/privacidade", label: "Conta", icon: User },
+  { to: "/cadastro", label: "Conta", icon: User },
 ]
 
 export default function AppLayout() {
@@ -24,7 +24,7 @@ export default function AppLayout() {
   // então ela controla o próprio container; as demais telas usam o padrão.
   const isHome = pathname === "/"
 
-  // Provisório: o contador real vem do contexto da sacola (commit da sacola)
+  // Quantidade de itens na sacola da unidade atual
   const { count: cartCount } = useCart()
 
   return (
@@ -67,13 +67,13 @@ export default function AppLayout() {
       </header>
 
       {/* pb-24 no celular para o conteúdo não ficar atrás da barra inferior */}
-      <main className={cn("w-full flex-1 pb-24 md:pb-8", !isHome && "mx-auto max-w-6xl px-4 py-6")}>
+      <main className={cn("w-full flex-1 pb-24 md:pb-8", !isHome && "mx-auto max-w-6xl px-4 pt-6")}>
         <Suspense fallback={<PageLoading />}>
           <Outlet />
         </Suspense>
       </main>
 
-      <nav aria-label="Principal" className="fixed inset-x-0 bottom-0 border-t bg-background md:hidden">
+      <nav aria-label="Principal" className="fixed inset-x-0 bottom-0 z-10 border-t bg-background md:hidden">
         <ul className="grid grid-cols-4">
           {navItems.map(({ to, label, icon: Icon }) => (
             <li key={to}>
