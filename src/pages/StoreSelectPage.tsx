@@ -2,7 +2,7 @@ import { useMemo, useState } from "react"
 import { useNavigate } from "react-router-dom"
 import { Clock, LocateFixed, MapPin } from "lucide-react"
 import { stores } from "@/data/stores"
-import { formatKm, isOpenNow, matchesSearch, openingLabel } from "@/lib/stores"
+import { distanceKm, formatKm, isOpenNow, matchesSearch, openingLabel } from "@/lib/stores"
 import { useSelectedStore } from "@/context/useSelectedStore"
 import SunRays from "@/components/brand/SunRays"
 import { Badge } from "@/components/ui/badge"
@@ -24,19 +24,26 @@ const locationMessages: Record<LocationStatus, string> = {
 export default function StoreSelectPage() {
   const [query, setQuery] = useState("")
   const [location, setLocation] = useState<LocationStatus>("idle")
+  // Posição do usuário: só na memória desta tela, não é enviada nem salva (LGPD)
+  const [position, setPosition] = useState<{ latitude: number; longitude: number } | null>(null)
   const { setStoreId } = useSelectedStore()
   const navigate = useNavigate()
 
+  // Distância real quando há localização; sem ela, a distância de exemplo do cadastro.
   // Abertas primeiro; depois, da mais próxima para a mais distante
   const visibleStores = useMemo(
     () =>
       stores
         .filter((store) => matchesSearch(store, query))
+        .map((store) => ({
+          store,
+          km: position ? distanceKm(position, store) : store.distanceKm,
+        }))
         .sort(
           (a, b) =>
-            Number(isOpenNow(b)) - Number(isOpenNow(a)) || a.distanceKm - b.distanceKm,
+            Number(isOpenNow(b.store)) - Number(isOpenNow(a.store)) || a.km - b.km,
         ),
-    [query],
+    [query, position],
   )
 
   function handleUseLocation() {
@@ -45,11 +52,15 @@ export default function StoreSelectPage() {
       return
     }
     setLocation("loading")
-    // A posição não é enviada nem salva (LGPD). No protótipo as distâncias
-    // são fixas no mock; com API real, seriam calculadas a partir dela.
     navigator.geolocation.getCurrentPosition(
-      () => setLocation("granted"),
-      () => setLocation("denied"),
+      (pos) => {
+        setPosition({ latitude: pos.coords.latitude, longitude: pos.coords.longitude })
+        setLocation("granted")
+      },
+      () => {
+        setPosition(null)
+        setLocation("denied")
+      },
       { timeout: 10000 },
     )
   }
@@ -107,7 +118,7 @@ export default function StoreSelectPage() {
           <p className="text-muted-foreground">Nenhuma unidade encontrada para “{query}”.</p>
         ) : (
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {visibleStores.map((store) => {
+            {visibleStores.map(({ store, km }) => {
               const open = isOpenNow(store)
               return (
                 <li key={store.id}>
@@ -116,7 +127,7 @@ export default function StoreSelectPage() {
                       <CardTitle>{store.name}</CardTitle>
                       <CardDescription className="flex items-center gap-1">
                         <MapPin className="size-3.5" aria-hidden="true" />
-                        {store.address} · {formatKm(store.distanceKm)}
+                        {store.address} · {formatKm(km)}
                       </CardDescription>
                     </CardHeader>
                     <CardContent className="flex flex-wrap gap-2">

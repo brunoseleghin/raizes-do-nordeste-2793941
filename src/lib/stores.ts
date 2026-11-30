@@ -27,3 +27,18 @@ export function matchesSearch(store: Store, query: string): boolean {
 }
 
 export const formatKm = (km: number) => `${km.toLocaleString("pt-BR")} km`
+
+// Distância em linha reta entre dois pontos (fórmula de Haversine), em km
+export function distanceKm(
+  from: { latitude: number; longitude: number },
+  to: { latitude: number; longitude: number },
+) {
+  const R = 6371 // raio da Terra em km
+  const rad = (deg: number) => (deg * Math.PI) / 180
+  const dLat = rad(to.latitude - from.latitude)
+  const dLon = rad(to.longitude - from.longitude)
+  const a =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos(rad(from.latitude)) * Math.cos(rad(to.latitude)) * Math.sin(dLon / 2) ** 2
+  return 2 * R * Math.asin(Math.sqrt(a))
+}

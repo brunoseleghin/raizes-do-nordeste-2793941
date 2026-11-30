@@ -14,6 +14,8 @@ export const stores: Store[] = [
     closesAt: "24:00", // 24 horas: garante que sempre há uma unidade aberta para testar
     distanceKm: 1.2,
     unavailableToday: ["8ad9d00c-b6c1-4837-8800-95053eaed54e"], // bolo de macaxeira
+    latitude: -8.1186,
+    longitude: -34.8996,
   },
   {
     id: "56722e0d-b61f-4b19-be2d-cc05a8607d29",
@@ -27,6 +29,8 @@ export const stores: Store[] = [
     closesAt: "20:00",
     distanceKm: 3.8,
     unavailableToday: [],
+    latitude: -8.0272,
+    longitude: -34.9180,
   },
   {
     id: "a1280161-530c-455d-9828-efbf0f22cc20",
@@ -40,5 +44,7 @@ export const stores: Store[] = [
     closesAt: "14:00", // fecha cedo: útil para testar unidade fechada
     distanceKm: 5.1,
     unavailableToday: [],
+    latitude: -8.0570,
+    longitude: -34.8990,
   },
 ]

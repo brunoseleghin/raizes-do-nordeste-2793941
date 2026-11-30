@@ -15,6 +15,8 @@ export interface Store {
   closesAt: string           // "22:00"
   distanceKm: number
   unavailableToday: string[] // ids de produtos em falta hoje nesta unidade
+  latitude: number
+  longitude: number
 }
 
 export interface Option {
