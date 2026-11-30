@@ -89,3 +89,22 @@ export interface PaymentResponse {
   message: string
   processedAt: string // ISO
 }
+
+// Consentimentos LGPD: cada finalidade é separada e registrada com data
+export interface Consents {
+  terms: boolean     // obrigatório: termos de uso e política de privacidade
+  loyalty: boolean   // opcional: participar do programa Xodó (pontos)
+  marketing: boolean // opcional: receber ofertas e novidades
+  updatedAt: string  // ISO
+}
+
+export interface Customer {
+  id: string
+  name: string
+  email: string
+  phone?: string
+  passwordHash: string // nunca a senha em texto puro
+  consents: Consents
+  points: number
+  createdAt: string
+}
