@@ -100,3 +100,24 @@ export const logOut = () => write(SESSION_KEY, null)
 export function updateCustomer(id: string, changes: Partial<Customer>) {
   saveAccounts(loadAccounts().map((c) => (c.id === id ? { ...c, ...changes } : c)))
 }
+
+// Eliminação da conta (LGPD, art. 18, VI): apaga os dados e encerra a sessão
+export function deleteCustomer(id: string) {
+  saveAccounts(loadAccounts().filter((c) => c.id !== id))
+  logOut()
+}
+
+// Portabilidade (LGPD, art. 18, V): dados do titular em formato legível, sem o hash da senha
+export function exportCustomerData(customer: Customer) {
+  const { passwordHash: _omit, ...data } = customer
+  void _omit
+  const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), ...data }, null, 2)], {
+    type: "application/json",
+  })
+  const url = URL.createObjectURL(blob)
+  const a = document.createElement("a")
+  a.href = url
+  a.download = `meus-dados-raizes-${new Date().toISOString().slice(0, 10)}.json`
+  a.click()
+  URL.revokeObjectURL(url)
+}
