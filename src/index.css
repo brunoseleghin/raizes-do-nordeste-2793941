@@ -130,3 +130,11 @@
     @apply font-sans;
     }
 }
+
+/* Esconde a barra de rolagem sem perder a rolagem (abas deslizáveis) */
+@utility no-scrollbar {
+  scrollbar-width: none; /* Firefox */
+  &::-webkit-scrollbar {
+    display: none; /* Chrome, Edge, Safari */
+  }
+}

@@ -1,4 +1,6 @@
+import { useCallback, useEffect, useRef, useState } from "react"
 import { Link, Navigate, useSearchParams } from "react-router-dom"
+import { cn } from "@/lib/utils"
 import { useSelectedStore } from "@/context/useSelectedStore"
 import { currentDayPart, dayPartLabels, dayParts, getStoreMenu, toMonthDay } from "@/lib/menu"
 import ProductCard from "@/components/menu/ProductCard"
@@ -8,7 +10,27 @@ export default function MenuPage() {
   const { store } = useSelectedStore()
   const [params] = useSearchParams()
 
+  // Esmaece a borda direita só enquanto ainda há abas escondidas para rolar
+  const tabsRef = useRef<HTMLDivElement>(null)
+  const [moreTabs, setMoreTabs] = useState(false)
+
+  const updateTabsFade = useCallback(() => {
+    const el = tabsRef.current
+    if (!el) return
+    setMoreTabs(el.scrollLeft + el.clientWidth < el.scrollWidth - 4)
+  }, [])
+
+  // Recalcula ao abrir a tela e quando o tamanho muda (ex.: girar o celular)
+  useEffect(() => {
+    const el = tabsRef.current
+    if (!el) return
+    const observer = new ResizeObserver(updateTabsFade)
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [updateTabsFade])
+
   // Sem unidade escolhida não há cardápio: volta para a seleção (RN01)
+  // (sempre DEPOIS de todos os hooks)
   if (!store) return <Navigate to="/" replace />
 
   // Para demonstração e testes: /cardapio?data=06-15 simula o dia 15/06 (CT06)
@@ -36,9 +58,16 @@ export default function MenuPage() {
       )}
 
       <Tabs defaultValue={currentDayPart()}>
-        <TabsList className="w-full justify-start overflow-x-auto">
+        <TabsList
+          ref={tabsRef}
+          onScroll={updateTabsFade}
+          className={cn(
+            "no-scrollbar w-full justify-start overflow-x-auto overflow-y-hidden",
+            moreTabs && "[mask-image:linear-gradient(to_right,black_85%,transparent)]",
+          )}
+        >
           {dayParts.map((part) => (
-            <TabsTrigger key={part} value={part}>
+            <TabsTrigger key={part} value={part} className="shrink-0">
               {dayPartLabels[part]}
             </TabsTrigger>
           ))}
