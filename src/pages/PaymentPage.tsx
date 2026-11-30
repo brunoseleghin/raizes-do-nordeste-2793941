@@ -6,7 +6,9 @@ import { formatPrice } from "@/lib/format"
 import { cn } from "@/lib/utils"
 import { getOrder, paymentMethodLabels, recordPayment, updateOrderStatus } from "@/lib/orders"
 import { requestPayment } from "@/lib/payment-gateway"
+import { awardOrderPoints } from "@/lib/loyalty"
 import type { Order, PaymentResponse, PaymentResult } from "@/types"
+
 
 const scenarios: { value: PaymentResult; label: string }[] = [
   { value: "approved", label: "Aprovar" },
@@ -36,7 +38,9 @@ export default function PaymentPage() {
     setProcessing(true)
     setResponse(null)
     const res = await requestPayment(order, chosen)
-    setOrder(recordPayment(order.id, res))
+    recordPayment(order.id, res)
+    if (res.result === "approved") awardOrderPoints(order.id)
+    setOrder(getOrder(order.id))
     setResponse(res)
     setProcessing(false)
   }
@@ -72,6 +76,11 @@ export default function PaymentPage() {
             <CheckCircle2 className="size-12 text-secondary" aria-hidden />
             <p className="text-lg font-semibold">Pagamento aprovado!</p>
             <p className="text-sm text-muted-foreground">Seu pedido já foi enviado para a cozinha.</p>
+            {!!order.pointsEarned && (
+              <p className="rounded-full bg-accent/50 px-4 py-1 text-sm font-semibold">
+                + {order.pointsEarned} pontos no Xodó
+              </p>
+            )}
             <Link to={`/pedido/${order.id}`} className={cn(buttonVariants({ size: "lg" }), "mt-2 w-full rounded-full")}>
               Acompanhar pedido
             </Link>

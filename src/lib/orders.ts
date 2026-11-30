@@ -88,3 +88,7 @@ export const orderStatusLabels: Record<Order["status"], string> = {
   completed: "Retirado",
   cancelled: "Cancelado",
 }
+
+export function updateOrder(id: string, changes: Partial<Order>) {
+  saveOrders(loadOrders().map((o) => (o.id === id ? { ...o, ...changes } : o)))
+}

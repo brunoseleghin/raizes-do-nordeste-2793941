@@ -74,6 +74,8 @@ export interface Order {
   status: OrderStatus
   createdAt: string     // ISO
   payments?: PaymentResponse[] // histórico de tentativas (auditoria)
+  customerId?: string   // só quando o cliente está logado
+  pointsEarned?: number // pontos do Xodó já creditados (evita crédito em dobro)
 }
 
 // Retorno do gateway de pagamento externo (simulado)
@@ -106,5 +108,21 @@ export interface Customer {
   passwordHash: string // nunca a senha em texto puro
   consents: Consents
   points: number
+  createdAt: string
+  vouchers?: Voucher[]
+}
+
+export interface Reward {
+  id: string
+  title: string
+  description: string
+  cost: number // em pontos
+}
+
+export interface Voucher {
+  id: string
+  code: string       // apresentado no balcão
+  rewardId: string
+  title: string
   createdAt: string
 }

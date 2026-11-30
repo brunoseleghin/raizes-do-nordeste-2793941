@@ -8,6 +8,8 @@ import { createOrder, paymentMethodLabels, serviceModeLabels } from "@/lib/order
 import { useSelectedStore } from "@/context/useSelectedStore"
 import { useCart } from "@/context/useCart"
 import type { PaymentMethod, ServiceMode } from "@/types"
+import { useAccount } from "@/hooks/useAccount"
+import { pointsFor } from "@/lib/loyalty"
 
 const serviceModes: ServiceMode[] = ["takeaway", "dine_in"]
 const paymentMethods: PaymentMethod[] = ["pix", "credit", "debit"]
@@ -20,7 +22,8 @@ export default function CheckoutPage() {
   const { items, count, subtotal, clear } = useCart()
   const navigate = useNavigate()
 
-  const [customerName, setCustomerName] = useState("")
+  const customer = useAccount()
+const [customerName, setCustomerName] = useState(() => customer?.name.split(" ")[0] ?? "")
   const [serviceMode, setServiceMode] = useState<ServiceMode>("takeaway")
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>("pix")
   const [error, setError] = useState("")
@@ -44,6 +47,7 @@ export default function CheckoutPage() {
       paymentMethod,
       items,
       total: subtotal,
+      customerId: customer?.id
     })
     setPlaced(true) // ← linha nova
     navigate(`/pagamento/${order.id}`, { replace: true })
@@ -118,6 +122,17 @@ export default function CheckoutPage() {
           <span className="text-primary">{formatPrice(subtotal)}</span>
         </div>
       </div>
+
+      {customer?.consents.loyalty ? (
+        <p className="rounded-lg bg-accent/40 p-3 text-center text-sm">
+          Você vai ganhar <strong>{pointsFor(subtotal)} pontos</strong> no Xodó com este pedido.
+        </p>
+      ) : !customer ? (
+        <p className="text-center text-sm text-muted-foreground">
+          <Link to="/cadastro" className="text-primary underline underline-offset-4">Entre na sua conta</Link>{" "}
+          para ganhar pontos no Xodó.
+        </p>
+      ) : null}
 
       <Button type="submit" size="lg" className="w-full rounded-full">
         Ir para o pagamento
